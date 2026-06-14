@@ -1,0 +1,145 @@
+.profile-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    gap: 2rem;
+    height: 100vh;
+    background-color: #dd092f;
+}
+
+.logo-link {
+    width: 100%;
+}
+
+.logo-link img {
+    width: 23rem;
+}
+
+.user-info {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 22rem;
+    height: 23rem;
+    gap: 1rem;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-info h2 {
+    margin-bottom: 1rem;
+    align-self: center;
+}
+
+.update-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.user-info p {
+    font-size: 0.8rem;
+    color: #555;
+}
+
+.update-form input {
+    height: 2.5rem;
+    width: 15rem;
+    align-self: stretch;
+    padding: 0.5rem;
+    outline: none;
+    border: none;
+    border-radius: 10px;
+    background-color: #f0f0f0;
+}
+
+.update-button {
+    padding: 0.5rem 1rem;
+    background-color: transparent;
+    height: 2rem;
+    width: 2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.update-button img {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.team-section {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 30rem;
+    height: 35rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.logout-button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 10px;
+    background-color: #d43838;
+    color: #fff;
+    cursor: pointer;
+}
+
+.team-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.pokemon-card {
+    width: 8rem;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #333;
+}
+
+.pokemon-image {
+    width: 100%;
+    height: auto;
+}
+
+.remove-button {
+    border: none;
+    background-color: transparent;
+    color: #d43838;
+    cursor: pointer;
+}
+
+.btn-section {
+    width: 15rem;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.cancel-button {
+    color: #d43838;
+    font-weight: bold;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}

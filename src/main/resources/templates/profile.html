@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil</title>
+    <link rel="icon" th:href="@{/images/pokeball-icon.png}">
+    <link rel="stylesheet" th:href="@{/css/font.css}">
+    <link rel="stylesheet" th:href="@{/css/profile.css}">
+</head>
+<body>
+    <div class="profile-container">
+        <div>
+            <a href="/" class="logo-link">
+                <img th:src="@{/images/pokedex-logo.png}" alt="logo pokedex" class="logo">
+            </a>
+            <div class="user-info">
+                <h2>PERFIL DO TREINADOR </h2>
+
+                <div>
+                    <p>Nome de Usuário:</p>
+                    <form th:action="@{/profile/update}" method="post" class="update-form">
+                        <input
+                        type="text"
+                        name="username"
+                        id="username-input"
+                        th:value="${user.username}"
+                        readonly>
+        
+                        <button type="button" onclick="atualizarNome()" id="username-edit-button" class="update-button">
+                            <img th:src="@{/images/edit-icon.png}" alt="icone atualizar nome">
+                        </button>
+                        
+                        <button type="submit" class="update-button" id="username-save-button" style="display:none">
+                            Salvar
+                        </button>
+                    </form>
+                </div>
+
+                <div>
+                    <p>Email:</p>
+                    <form th:action="@{/profile/email/update}" method="post" class="update-form">
+                        <input
+                        type="text"
+                        name="email"
+                        id="email-input"
+                        th:value="${user.email}"
+                        readonly>
+        
+                        <button type="button" onclick="atualizarEmail()" id="email-edit-button" class="update-button">
+                            <img th:src="@{/images/edit-icon.png}" alt="icone atualizar email">
+                        </button>
+                        
+                        <button type="submit" class="update-button" id="email-save-button"  style="display:none">
+                            Salvar
+                        </button>
+                    </form>
+                </div>  
+                
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="logout-button">Sair</button>
+                </form>
+            </div>
+        </div>
+        <div class="team-section">
+            <h2>Time de Pokémon 
+                <div class="btn-section">
+                    <button type="button" onclick="editTeam()" id="email-edit-button" class="update-button">
+                        <img th:src="@{/images/edit-icon.png}" alt="icone atualizar email">
+                    </button>
+                    <button onclick="cancelAction()" id="cancel" style="display: none" class="cancel-button">
+                        Cancelar
+                    </button>
+                </div>
+            </h2>
+            <div th:if="${team.isEmpty()}">
+                <p>Seu time está vazio. Adicione Pokémon para começar a aventura!</p>
+            </div>
+            <div class="team-list" th:if="${!team.isEmpty()}">
+                <a th:href="@{/pokemon/{id}(id=${pokemon.id})}" class="pokemon-card" th:each="pokemon : ${team}">
+                    <img th:src="@{${pokemon.image.hires}}" alt="Imagem de um Pokémon" class="pokemon-image">
+                    <p class="pokemon-name" th:text="${pokemon.name.english}"></p>
+                    
+                    <form th:action="@{/team/remove}" method="post" style="display:none" class="remove-form">
+                        <input type="hidden"
+                            id="remove-button"
+                            name="pokemonId"
+                            th:value="${pokemon.id}"
+                            >
+                        <button type="submit" class="remove-button">X</button>
+                    </form>
+                </a>
+            </div>
+        </div>
+    </div>
+    <script th:src="@{/js/authenticator.js}"></script>
+    <script th:src="@{/js/update.js}"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="https://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+        <title th:text="${pokemon.name.english}"></title>
+        <link rel="icon" th:href="@{/images/pokeball-icon.png}">
+        <link rel="stylesheet" th:href="@{/css/font.css}">
+        <link rel="stylesheet" th:href="@{/css/pokemon.css}">
+        <link rel="stylesheet" th:href="@{/css/types-color.css}">
+    </head>
+
+    <body>
+        <div class="pokemon-container">
+            <a href="/" class="logo-link">
+                <img th:src="@{/images/pokedex-logo.png}" alt="logo pokedex" class="logo">
+            </a>
+
+            <div th:replace="~{fragments/profile-icon :: profileIcon}" class="profile-icon"></div>
+
+            <div class="pokemon-profile">
+                <div class="pokemon-image">
+                    <img th:src="${pokemon.image.hires}">
+                </div>
+
+                <div class="pokemon-info">
+                    <div class="pokemon-description">
+                        <div class="pokemon-header">
+                            <span th:text="'#' + ${pokemon.id}"></span>
+                            <h1 th:text="${pokemon.name.english}" class="pokemon-name"></h1>
+                        </div> 
+                
+                        <p th:text="${pokemon.description}"></p>
+                    </div>
+                    <div class="pokemon-stats">
+                        <p><strong>Altura:</strong> <span th:text="${pokemon.profile.height}"></span></p>
+                
+                        <p><strong>Peso:</strong> <span th:text="${pokemon.profile.weight}"></span></p>
+                
+                        <p><strong>HP:</strong><span th:text="${pokemon.base.HP}"></span></p>
+                
+                        <p><strong>Ataque:</strong> <span th:text="${pokemon.base.attack}"></span></p>
+                
+                        <p class="pokemon-types"><strong>Tipos:</strong> <span th:each="tipo : ${pokemon.type}" th:text="${tipo} + ' '" th:class="${tipo} + ' card-type'"></span></p>
+                    </div>
+                    
+                    <div class="pokemon-actions">
+                        <form th:action="@{/team/add}" action="/team/add" method="post">
+                            <input type="hidden" name="pokemonId" th:value="${pokemon.id}">
+                            <button type="submit">Adicionar ao Time</button>
+                        </form>
+                
+                        <form th:action="@{/team/remove}" method="post">
+                            <input type="hidden"
+                                name="pokemonId"
+                                th:value="${pokemon.id}">
+                            <button type="submit">
+                                Remover
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+            <div class="pokedex-sequency">
+                <a th:if="${previousPokemon != null}"  th:href="@{/pokemon/{id}(id=${previousPokemon.id})}" th:text="'< ' + ${previousPokemon.name.english}" id="previous"></a>
+                <a th:if="${nextPokemon != null}"  th:href="@{/pokemon/{id}(id=${nextPokemon.id})}" th:text="${nextPokemon.name.english} + ' >'" id="next"></a>
+            </div>
+        </div>
+    </body>
+</html>

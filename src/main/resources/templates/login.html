@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="icon" th:href="@{/images/pokeball-icon.png}">
+    <link rel="stylesheet" th:href="@{/css/font.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+    <div class="login-container">
+        <a href="/" class="logo-link">
+            <img th:src="@{/images/pokedex-logo.png}" alt="logo pokedex" class="logo">
+        </a>
+        <div class="login-section">
+            <form th:action="@{/login}" action="/login" method="post" class="login-form">
+                <h1>Bem-vindo!</h1>
+                <label for="username">Email:</label>
+                <input type="email" name="username" placeholder="treinador@pokedex.com" required>
+    
+                <label for="password">Senha:</label>
+                <input type="password" id="password" name="password" placeholder="********" required>
+    
+                <button type="submit" class="login-button">Entrar</button>
+                <p> Não tem uma conta? <a href="/signup">Cadastre-se aqui</a></p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+.login-container, .signup-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #dd092f;
+    gap: 1.5rem;
+}
+
+.logo-link {
+    width: 100%;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    width: 25%;
+}
+
+.login-section, .signup-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-form, .signup-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 27rem;
+    background-color: #ffffff;
+}
+
+.login-form label, .signup-form label {
+    align-self: flex-start;
+    font-weight:300;
+}
+
+.login-form input, .signup-form input {
+    height: 2rem;
+    align-self: stretch;
+    padding: 0.5rem;
+    outline: none;
+    border: none;
+    border-radius: 10px;
+    background-color: #f0f0f0;
+}
+
+.login-button, .signup-button {
+    width: 75%;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 10px;
+    background-color: #dd092f;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}

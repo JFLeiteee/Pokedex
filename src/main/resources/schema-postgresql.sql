@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(255) NOT NULL UNIQUE,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS pokemon_team (
+    id SERIAL PRIMARY KEY,
+    team_id INTEGER NOT NULL,
+    pokemon_id INTEGER NOT NULL,
+    FOREIGN KEY (team_id) REFERENCES users(id) ON DELETE CASCADE
+);

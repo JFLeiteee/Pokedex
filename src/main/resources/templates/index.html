@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokedex</title>
+    <link rel="icon" th:href="@{/images/pokeball-icon.png}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/types-color.css}">
+    <link rel="stylesheet" th:href="@{/css/font.css}">
+</head>
+<body>
+    <div class="main">
+        <div th:replace="~{fragments/profile-icon :: profileIcon}" class="profile-icon"></div>
+        <div class="header">
+            <img th:src="@{/images/pokedex-logo.png}" alt="logo pokedex" class="logo">
+        </div>
+        
+        <div id="search-form">
+            <input type="text" placeholder="Buscar pokemon" id="search-searchbar"/>
+        </div>
+        
+        <div id="container">
+        </div>
+
+        <p id="nenhum-pokemon" style="display:none;">
+            Nenhum Pokémon encontrado.
+        </p>
+    </div>
+    <script th:inline="javascript">
+        const teamPokemonIds = [[${teamPokemonIds}]];
+    </script>
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
